@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sasha Risoluti — Data Scientist</title>
+<meta name="description" content="Data scientist building measurable, explainable ML and evaluated LLM systems. Milan → Copenhagen, 2027.">
+<meta property="og:title" content="Sasha Risoluti — Data Scientist">
+<meta property="og:description" content="Measurable, explainable ML and LLM systems that are evaluated, traced and auditable.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161a1d'/%3E%3Cpath d='M7 24L25 8' stroke='%23ff7a45' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='20' r='2.4' fill='%23f4efe6'/%3E%3Ccircle cx='17' cy='15' r='2.4' fill='%23f4efe6'/%3E%3Ccircle cx='22' cy='11' r='2.4' fill='%23f4efe6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4efe6; --surface:#fbf8f2; --ink:#161a1d; --muted:#5d6670; --line:#ddd5c6;
+  --accent:#d9480f; --accent-ink:#ffffff; --chip:#ebe4d6; --focus:#1c5fd6;
+  --shadow:0 1px 0 rgba(22,26,29,.04),0 12px 30px -18px rgba(22,26,29,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111416; --surface:#181c1f; --ink:#ece7dc; --muted:#9aa3ab; --line:#2b3237;
+    --accent:#ff8a57; --accent-ink:#111416; --chip:#21272b; --focus:#7fb0ff;
+    --shadow:0 12px 30px -18px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111416; --surface:#181c1f; --ink:#ece7dc; --muted:#9aa3ab; --line:#2b3237;
+  --accent:#ff8a57; --accent-ink:#111416; --chip:#21272b; --focus:#7fb0ff;
+  --shadow:0 12px 30px -18px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.nav nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:15px}
+.nav nav a:hover{color:var(--ink);background:var(--chip)}
+.nav nav a.hide-sm{display:none}
+@media(min-width:640px){.nav nav a.hide-sm{display:inline-block}}
+#theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:16px}
+
+/* hero */
+.hero{padding:56px 0 40px;display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.25fr .75fr;padding:88px 0 64px}}
+.eyebrow{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pulse{width:9px;height:9px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 0 rgba(47,158,68,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,158,68,0)}100%{box-shadow:0 0 0 0 rgba(47,158,68,0)}}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:34em;margin:0 0 26px}
+.lede strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surface);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+
+/* hero figure: points converge to the diagonal (decorative) */
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.fig .diag{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+.fig .axis{stroke:var(--line);stroke-width:1.5}
+.fig .dot{fill:var(--ink);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}.fig .dot{transition:none}html{scroll-behavior:auto}}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.025em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:40em}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* cards */
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card[hidden]{display:none}
+.card h3{margin:0;font-size:21px;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3 .mono{font-size:19px}
+.card p{margin:0;color:var(--muted)}
+.proof{margin:0;padding:12px 14px;border-radius:12px;background:var(--chip);font-size:15px;color:var(--ink)}
+.proof b{color:var(--accent)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.stack span{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.links{display:flex;gap:14px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.links a{color:var(--accent);text-decoration:none;border-bottom:2px solid transparent}
+.links a:hover{border-bottom-color:var(--accent)}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.badge.live{background:#d3f0da;color:#14532d}
+.badge.wip{background:#fde9c8;color:#6b3d00}
+.badge.soon{background:var(--chip);color:var(--muted);border:1px solid var(--line)}
+:root[data-theme="dark"] .badge.live,:root:not([data-theme="light"]) .badge.live{}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.live{background:#173a24;color:#9be3b0}:root:not([data-theme="light"]) .badge.wip{background:#3f2f12;color:#f3cf8a}}
+:root[data-theme="dark"] .badge.live{background:#173a24;color:#9be3b0}
+:root[data-theme="dark"] .badge.wip{background:#3f2f12;color:#f3cf8a}
+
+/* principles */
+.three{display:grid;gap:18px}
+@media(min-width:760px){.three{grid-template-columns:repeat(3,1fr)}}
+.principle{border-left:3px solid var(--accent);padding:2px 0 2px 16px}
+.principle h3{margin:0 0 4px;font-size:18px}
+.principle p{margin:0;color:var(--muted);font-size:16px}
+
+/* toolbox */
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{padding:8px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:15px}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.next span{padding:6px 12px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);font-size:14px}
+
+footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Sasha Risoluti</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a class="hide-sm" href="#approach">Approach</a>
+      <a class="hide-sm" href="#toolbox">Toolbox</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow mono"><span class="pulse" aria-hidden="true"></span>Milan, Italy → Copenhagen, 2027</div>
+      <h1>Numbers you can <em>trust</em>, systems you can <em>audit</em>.</h1>
+      <p class="lede">I'm a <strong>data scientist</strong> building measurable, explainable ML and <strong>LLM systems that are evaluated</strong>, traced and honest about their limits. By day: Bayesian marketing mix models at a global media agency. By night: open-source projects on calibration, interpretability and LLM diagnosis.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">Explore projects ↓</a>
+        <a class="btn" href="https://github.com/SashaRisoluti">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/sasha-risoluti">LinkedIn ↗</a>
+      </div>
+    </div>
+    <figure class="fig" aria-label="Decorative illustration: points moving onto a diagonal line">
+      <svg id="calib" viewBox="0 0 320 300" role="img" aria-hidden="true">
+        <line class="axis" x1="30" y1="270" x2="300" y2="270"/>
+        <line class="axis" x1="30" y1="270" x2="30" y2="20"/>
+        <line class="diag" x1="30" y1="270" x2="300" y2="30"/>
+      </svg>
+      <figcaption class="mono">Decorative: predictions settling onto the diagonal, what calibration means. Hover to replay.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="projects">
+<div class="wrap">
+  <h2>Selected projects</h2>
+  <p class="sub">Each one has tests or a reproducible pipeline, and states its limitations in the README. Filter by theme.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="llm" aria-pressed="false">LLM systems</button>
+    <button type="button" data-f="forecast" aria-pressed="false">Forecasting</button>
+    <button type="button" data-f="xai" aria-pressed="false">Interpretability</button>
+    <button type="button" data-f="quant" aria-pressed="false">Quant</button>
+    <button type="button" data-f="applied" aria-pressed="false">Applied ML &amp; geo</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <article class="card" data-t="llm">
+      <h3><span class="mono">llm-pipeline-forensics</span><span class="badge wip">v0.2 in progress</span></h3>
+      <p>Finds the first failing step of a multi-step LLM pipeline from OpenTelemetry traces and an LLM judge, then turns confirmed failures into a regression eval set.</p>
+      <p class="proof">Open-source root-cause diagnosis that can run with a local judge, so traces never leave your infrastructure.</p>
+      <div class="stack"><span>Python</span><span>OpenTelemetry</span><span>FastAPI</span><span>React</span><span>Docker</span></div>
+      <div class="links"><a href="https://github.com/SashaRisoluti/llm-pipeline-forensics">Repository ↗</a></div>
+    </article>
+
+    <article class="card" data-t="forecast">
+      <h3><span class="mono">hoops_lab</span><span class="badge live">Live</span></h3>
+      <p>End-to-end data product: ingestion → DuckDB → probabilistic models → live dashboard and public website.</p>
+      <p class="proof">Calibration error (ECE) <b>0.035</b>, 95% CI 0.021–0.074 · <b>387</b> tests · mypy strict in CI.</p>
+      <div class="stack"><span>Python</span><span>DuckDB</span><span>Streamlit</span><span>Next.js</span></div>
+      <div class="links"><a href="https://hoops-lab.vercel.app/">Live site ↗</a><a href="https://github.com/SashaRisoluti/hoops_lab">Repository ↗</a></div>
+    </article>
+
+    <article class="card" data-t="xai">
+      <h3><span class="mono">entropylens</span><span class="badge live">Library</span></h3>
+      <p>Statistical interpretability: entropy of neural activations with bias-corrected estimators and explicit reliability flags, so you know when a number should not be trusted.</p>
+      <p class="proof">Works across PyTorch, TensorFlow and JAX · Colab quickstart · overhead benchmark included.</p>
+      <div class="stack"><span>PyTorch</span><span>TensorFlow</span><span>JAX</span></div>
+      <div class="links"><a href="https://github.com/SashaRisoluti/entropylens">Repository ↗</a></div>
+    </article>
+
+    <article class="card" data-t="quant">
+      <h3><span class="mono">qrace</span><span class="badge live">Benchmark</span></h3>
+      <p>Honest benchmark of quantum amplitude estimation against Monte Carlo for option pricing, with a Shapley error budget.</p>
+      <p class="proof">Reports where the target accuracy is <b>not</b> reached instead of hiding it.</p>
+      <div class="stack"><span>Qiskit</span><span>FinancePy</span><span>Python</span></div>
+      <div class="links"><a href="https://github.com/SashaRisoluti/qrace">Repository ↗</a></div>
+    </article>
+
+    <article class="card" data-t="applied">
+      <h3><span class="mono">ravdess-emotion-recognition</span><span class="badge soon">Going public soon</span></h3>
+      <p>Audio-visual emotion recognition with a speaker-independent split and reported negative results (augmentation did not help).</p>
+      <p class="proof">CNN on log-mel: <b>0.432</b> macro-F1 on unseen actors (chance level 0.125).</p>
+      <div class="stack"><span>TensorFlow</span><span>scikit-learn</span><span>Audio</span></div>
+    </article>
+
+    <article class="card" data-t="applied">
+      <h3><span class="mono">milan-trees-air-quality</span><span class="badge soon">Going public soon</span></h3>
+      <p>Geospatial study of Milan's street trees: estimated pollutant removal, urban heat island by district and exposure equity, from open data, with an interactive map.</p>
+      <p class="proof"><b>249,430</b> trees analysed.</p>
+      <div class="stack"><span>GeoPandas</span><span>Landsat / MODIS</span><span>Leaflet</span></div>
+    </article>
+
+    <article class="card" data-t="applied llm">
+      <h3><span class="mono">italian-job-ads-nlp</span><span class="badge soon">Going public soon</span></h3>
+      <p>Text mining of Italian job ads: TF-IDF versus BERTino representations, with and without leakage prevention, plus topic modelling.</p>
+      <p class="proof">Evaluation designed around leakage, not just accuracy.</p>
+      <div class="stack"><span>NLP</span><span>BERTino</span><span>Topic models</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="approach">
+<div class="wrap">
+  <h2>How I work</h2>
+  <p class="sub">Three habits that show up in every repository.</p>
+  <div class="three">
+    <div class="principle"><h3>Numbers you can trust</h3><p>Calibrated probabilities with confidence intervals, reproducible pipelines, and limitations stated up front.</p></div>
+    <div class="principle"><h3>Explainable to a regulator</h3><p>Interpretability that holds up in a review, not just a SHAP plot. Fit for banking and insurance contexts.</p></div>
+    <div class="principle"><h3>LLMs that are evaluated</h3><p>Traced, tested and auditable systems, with regression evals instead of vibes.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="toolbox">
+<div class="wrap">
+  <h2>Toolbox</h2>
+  <p class="sub">MSc in Data Science (Milano-Bicocca, thesis on concept-based explainable AI with deep learning and LLMs) · BSc in Statistics.</p>
+  <div class="tools">
+    <span>Python</span><span>R</span><span>SQL</span><span>PyMC</span><span>scikit-learn</span><span>PyTorch</span><span>BigQuery</span><span>Vertex AI</span><span>FastAPI</span><span>Docker</span><span>Git</span><span>Looker · Power BI · Tableau</span>
+  </div>
+  <p class="sub" style="margin-top:28px;margin-bottom:10px">Next on the bench</p>
+  <div class="next"><span>tsfm-bench-dk</span><span>credit-risk-ai-act</span><span>reg-rag-eval</span><span>dk-mortgage-prepayment</span></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+  <h2>Let's talk</h2>
+  <p class="sub">I'm planning to move to Copenhagen in 2027 and I'm interested in data and AI roles in finance, regulated industries and applied LLM work. The best way to reach me is LinkedIn.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://www.linkedin.com/in/sasha-risoluti">Message me on LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/SashaRisoluti">github.com/SashaRisoluti ↗</a>
+    <a class="btn" href="https://orcid.org/0009-0007-0160-9650">ORCID ↗</a>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Sasha Risoluti</span>
+    <span class="mono">Hand-built, no trackers.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // theme
+  var root=document.documentElement, btn=document.getElementById('theme');
+  try{var s=localStorage.getItem('theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur) cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+
+  // project filters
+  var chips=document.querySelectorAll('.filters button'), cards=document.querySelectorAll('#grid .card');
+  chips.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f;
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+    cards.forEach(function(c){c.hidden = !(f==='all' || c.dataset.t.split(' ').indexOf(f)>-1);});
+  });});
+
+  // hero figure: dots start scattered, settle near the diagonal
+  var svg=document.getElementById('calib'), NS='http://www.w3.org/2000/svg', dots=[];
+  var x0=30,x1=300,y0=270,y1=30, n=16, seed=7;
+  function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  for(var i=0;i<n;i++){
+    var t=(i+.5)/n, tx=x0+(x1-x0)*t, ty=y0+(y1-y0)*t;
+    var sx=(rnd()-.5)*0, sy=(rnd()-.5)*150; // scatter vertically
+    var c=document.createElementNS(NS,'circle'); c.setAttribute('r',5.5); c.setAttribute('class','dot');
+    c.setAttribute('cx',tx); c.setAttribute('cy',ty);
+    c._off=sy; c._fin=(rnd()-.5)*10; svg.appendChild(c); dots.push(c);
+  }
+  function scatter(){dots.forEach(function(c){c.style.transition='none';c.style.transform='translateY('+c._off+'px)';});}
+  function settle(){requestAnimationFrame(function(){requestAnimationFrame(function(){
+    dots.forEach(function(c,i){c.style.transition='transform .9s cubic-bezier(.2,.8,.2,1) '+(i*35)+'ms';c.style.transform='translateY('+c._fin+'px)';});
+  });});}
+  scatter(); setTimeout(settle,400);
+  svg.parentNode.addEventListener('mouseenter',function(){scatter();setTimeout(settle,60);});
+  document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
